@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehad Nutrition | Personalized Food Delivery</title>
+
+<style>
+:root {
+  --green: #2ecc71;
+  --dark: #0f172a;
+  --gray: #64748b;
+  --light: #f8fafc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--light);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+nav h2 {
+  color: var(--green);
+}
+
+nav button {
+  padding: 10px 22px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  padding: 80px 8%;
+  gap: 40px;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  line-height: 1.2;
+}
+
+.hero span {
+  color: var(--green);
+}
+
+.hero p {
+  margin: 20px 0;
+  color: var(--gray);
+  font-size: 1.1rem;
+}
+
+.hero .cta {
+  display: flex;
+  gap: 15px;
+}
+
+.hero .cta button {
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.primary {
+  background: var(--green);
+  color: white;
+}
+
+.secondary {
+  background: transparent;
+  border: 2px solid var(--green);
+  color: var(--green);
+}
+
+.hero img {
+  width: 100%;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* HOW IT WORKS */
+.steps {
+  background: white;
+  padding: 80px 8%;
+}
+
+.steps h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+
+.step-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 25px;
+}
+
+.step {
+  padding: 30px;
+  border-radius: 20px;
+  background: var(--light);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.step:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.step h3 {
+  margin: 15px 0;
+}
+
+/* CALCULATOR */
+.calculator {
+  padding: 80px 8%;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+}
+
+.calc-box {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  color: var(--dark);
+  padding: 35px;
+  border-radius: 25px;
+}
+
+.calc-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.calc-box input, .calc-box select {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+.calc-box button {
+  width: 100%;
+  padding: 14px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* MEALS */
+.meals {
+  padding: 80px 8%;
+}
+
+.meals h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 40px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 25px;
+}
+
+.meal {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.meal h3 {
+  margin-bottom: 10px;
+  color: var(--green);
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  background: #ecfdf5;
+  padding: 80px 8%;
+}
+
+.testimonials h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.test-box {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero .cta {
+    justify-content: center;
+  }
+}
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+  animation: scaleIn 0.3s ease;
+}
+
+.popup-content h2 {
+  margin-bottom: 15px;
+  color: var(--green);
+}
+
+.popup-content button {
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>Mehad Nutrition</h2>
+  <button onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})">
+    Get Your Plan
+  </button>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Eat Smart.<br>Get <span>Your Body</span> Delivered.</h1>
+    <p>
+      Mehad Nutrition delivers **custom meals** based on your height,
+      weight, and goal — whether you want to **lose fat** or **gain healthy weight**.
+    </p>
+    <div class="cta">
+      <button class="primary" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})">
+        Calculate My Plan
+      </button>
+      <button class="secondary">View Meals</button>
+    </div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Healthy Food">
+</section>
+
+<section class="steps">
+  <h2>How It Works</h2>
+  <div class="step-box">
+    <div class="step">
+      <h3>1️⃣ Enter Your Body Data</h3>
+      <p>Height, weight & goal</p>
+    </div>
+    <div class="step">
+      <h3>2️⃣ We Calculate</h3>
+      <p>Your calories & nutrition</p>
+    </div>
+    <div class="step">
+      <h3>3️⃣ We Cook</h3>
+      <p>Fresh, healthy meals</p>
+    </div>
+    <div class="step">
+      <h3>4️⃣ We Deliver</h3>
+      <p>Right to your door</p>
+    </div>
+  </div>
+</section>
+
+<section class="calculator" id="calc">
+  <div class="calc-box">
+    <h2>Get Your Personal Plan</h2>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="number" id="age" placeholder="Age">
+    <input type="text" id="address" placeholder="Address">
+
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+
+    <select id="goal">
+      <option value="">Select Goal</option>
+      <option value="Lose Fat">Lose Fat</option>
+      <option value="Gain Weight">Gain Weight</option>
+    </select>
+
+    <button type="button" onclick="submitPlan()">Confirm Plan</button>
+
+    <p class="result" id="result"></p>
+  </div>
+</section>
+
+
+
+<section class="meals">
+  <h2>Meal Plans Designed For You</h2>
+  <div class="meal-grid">
+    <div class="meal">
+      <h3>Fat Loss Plan</h3>
+      <p>High protein • Low sugar • Balanced carbs</p>
+    </div>
+    <div class="meal">
+      <h3>Weight Gain Plan</h3>
+      <p>Calorie dense • Clean bulking • Healthy fats</p>
+    </div>
+    <div class="meal">
+      <h3>Athletic Plan</h3>
+      <p>Performance focused nutrition</p>
+    </div>
+  </div>
+  <div id="popup" class="popup">
+  <div class="popup-content">
+    <h2>✅ All Done!</h2>
+    <p>
+      Your nutrition plan is ready.<br><br>
+      Please contact <strong>@mehadnutrition</strong> on Telegram to continue.
+    </p>
+    <button onclick="goTelegram()">Continue</button>
+  </div>
+</div>
+
+</section>
+
+<section class="testimonials">
+  <h2>Real Results</h2>
+  <div class="test-box">
+    <p>
+      “አሪፍ ነበር በ 2 ወር እስከ 9 ኪሎ ቀንሻለሁ የምግብ ፍላጎተም አሪፍ ላይ ነው የምፈልገውን ምግብ እየተመገብኩ ኪሎ መቀነስ ችያለው፡፡
+
+    </p>
+    <strong>— ሰለሞን</strong>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Mehad Nutrition | developed by Dark code web dev</p>
+</footer>
+
+<script src="../script/backend.js"></script>
+
+</body>
+</html>
